@@ -1,0 +1,38 @@
+<div class="results-container" #resultsContainer>
+  <!-- Loading State (only on first load) -->
+  <div *ngIf="(isLoading$ | async) && (!(results$ | async) || (results$ | async)?.length === 0)" class="loading-state">
+    <mat-progress-spinner diameter="50" mode="indeterminate"></mat-progress-spinner>
+    <p>Searching...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="(error$ | async) as error" class="error-state">
+    <p>{{ error }}</p>
+    <button mat-raised-button color="primary" (click)="onRetry()">
+      Retry
+    </button>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!(isLoading$ | async) && !(error$ | async) && (results$ | async)?.length === 0" class="empty-state">
+    <p>No results found. Try searching for something else.</p>
+  </div>
+
+  <!-- Results Grid -->
+  <div *ngIf="results$ | async as results" [class.has-results]="results.length > 0" class="results-grid">
+    <app-result-card
+      *ngFor="let result of results"
+      [result]="result"
+      (clicked)="onResultClick(result)"
+      class="result-item"
+    ></app-result-card>
+  </div>
+
+  <!-- Pagination Loading State -->
+  <div *ngIf="(isLoading$ | async) && (results$ | async)?.length! > 0" class="pagination-loading">
+    <mat-progress-spinner diameter="40" mode="indeterminate"></mat-progress-spinner>
+  </div>
+
+  <!-- Sentinel for pagination trigger -->
+  <div #sentinel class="pagination-sentinel"></div>
+</div>

@@ -1,0 +1,11 @@
+<mat-card class="result-card" (click)="onCardClick()">
+  <div class="card-image-container">
+    <img [src]="result.thumbnailUrl" [alt]="result.description" class="card-image" />
+  </div>
+  <mat-card-content>
+    <h3 class="photographer">{{ result.photographer }}</h3>
+    <p class="description" [title]="result.description">
+      {{ result.description || 'No description' }}
+    </p>
+  </mat-card-content>
+</mat-card>

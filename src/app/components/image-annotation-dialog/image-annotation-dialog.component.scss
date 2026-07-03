@@ -1,0 +1,27 @@
+.dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  overflow: hidden;
+
+  app-polygon-canvas {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+.image-info {
+  flex-shrink: 0;
+  h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+  }
+
+  .photographer {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+  }
+}

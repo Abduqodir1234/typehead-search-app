@@ -1,0 +1,17 @@
+<mat-form-field class="search-field" appearance="fill">
+  <mat-label>Search images</mat-label>
+  <input
+    matInput
+    [formControl]="searchControl"
+    [matAutocomplete]="auto"
+    placeholder="Type to search..."
+  />
+  <mat-autocomplete #auto="matAutocomplete">
+    <mat-optgroup label="Past queries">
+      <mat-option *ngFor="let group of (filteredSuggestions$ | async)" [value]="group.query">
+        {{ group.query }}
+        <span class="result-count">({{ group.resultCount }} results)</span>
+      </mat-option>
+    </mat-optgroup>
+  </mat-autocomplete>
+</mat-form-field>
